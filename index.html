@@ -154,6 +154,14 @@ footer a{color:#fff;font-weight:700;text-decoration:none;margin:0 10px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:20;background:#0b0b0b;color:#fff;padding:13px 20px;border-radius:40px;font-size:15px;max-width:calc(100% - 32px);text-align:center;opacity:0;visibility:hidden;transition:opacity .2s}
 .toast.on{opacity:1;visibility:visible}
 </style>
+<!-- Meta Pixel (off when the browser sends Global Privacy Control) -->
+<script>
+if(!navigator.globalPrivacyControl){
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','4655207581422713');fbq('track','PageView');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="ig.me/m/"]');if(a)fbq('track','Contact')},true);
+}
+</script>
 </head>
 <body>
 
@@ -323,6 +331,7 @@ footer a{color:#fff;font-weight:700;text-decoration:none;margin:0 10px}
 <footer>
   <p><a href="https://www.instagram.com/renatofilms__/" target="_blank" rel="noopener">@renatofilms__ (portfolio)</a></p>
   <p>© 2026 Renato Films</p>
+  <p style="font-size:13px;max-width:620px;margin:8px auto 0">Privacy: this site uses the Meta Pixel to measure visits and clicks on our ads. To opt out, turn on Global Privacy Control in your browser or change your <a href="https://www.facebook.com/adpreferences" target="_blank" rel="noopener">Meta ad preferences</a>.</p>
 </footer>
 
 <div class="sticky"><a class="btn" href="https://ig.me/m/renatofilms__?text=REELS%20-%20Hi%20Renato%21%20I%27m%20interested%20in%20the%20Reels%20editing%20plan." target="_blank" rel="noopener">$2,500/month · Message me →</a></div>
