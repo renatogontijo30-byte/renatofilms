@@ -257,11 +257,13 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <label>Your name<input name="n" autocomplete="name" maxlength="60" required></label>
       <label>Your Instagram<input name="i" placeholder="@yourprofile" autocapitalize="none" autocomplete="off" maxlength="60" required></label>
       <label>What do you sell?<input name="b" placeholder="Coaching, law firm, clinic..." autocomplete="off" maxlength="120" required></label>
+      <input name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px">
       <button class="btn" type="submit">Get my free sample →</button>
-      <p class="note">Opens Instagram with your message ready. No payment, no commitment.</p>
+      <p class="note">No payment, no commitment. Your answers go to Renato Films, through Formspree, only to reply about your sample.</p>
     </form>
     <div class="lf done" id="lfok" hidden tabindex="-1">
       <h3>Last step: send this message</h3>
+      <p id="lfst" role="status"></p>
       <p>If Instagram did not open with the text, paste it in a DM to <b>@renatofilms__</b>.</p>
       <textarea id="lfmsg" readonly rows="4" aria-label="Your message"></textarea>
       <button class="btn" type="button" id="lfcopy">Copy message</button>
@@ -448,12 +450,13 @@ document.querySelectorAll('a[href*="ig.me/m/"]').forEach(a=>a.addEventListener('
   const m=new URL(a.href).searchParams.get('text'),t=document.getElementById('toast');
   try{navigator.clipboard.writeText(m).then(()=>{t.classList.add('on');setTimeout(()=>t.classList.remove('on'),6000)}).catch(()=>{})}catch(e){}
 }));
-// free sample form: nothing is stored here, it only writes the message
+// free sample form: sends the answers to Formspree and writes the DM
 (()=>{const f=document.getElementById('lf'),ok=document.getElementById('lfok'),ta=document.getElementById('lfmsg');
   const copy=()=>{try{navigator.clipboard.writeText(ta.value).then(()=>{const t=document.getElementById('toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),6000)}).catch(()=>ta.select())}catch(e){ta.select()}};
   f.addEventListener('submit',e=>{e.preventDefault();const v=k=>f.elements[k].value.trim();
     ta.value="REELS - Hi Renato! I'm "+v('n')+" ("+v('i')+"). I sell: "+v('b')+". I'd like a free sample edit.";
     if(window.fbq)fbq('track','Lead');
+    fetch('https://formspree.io/f/xnpdedge',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:v('n'),instagram:v('i'),business:v('b'),_gotcha:f.elements._gotcha.value,_subject:'Free sample request'})}).then(r=>{if(r.ok)document.getElementById('lfst').textContent='I got your request. Send the DM too and we start faster.'}).catch(()=>{});
     copy();f.hidden=true;ok.hidden=false;
     window.open('https://ig.me/m/renatofilms__?text='+encodeURIComponent(ta.value),'_blank','noopener');
     ok.focus()});
