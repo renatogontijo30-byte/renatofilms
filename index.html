@@ -153,6 +153,30 @@ footer a{color:#fff;font-weight:700;text-decoration:none;margin:0 10px}
 @media(prefers-reduced-motion:reduce){.ring,.orb,.band div{animation:none}.rv{opacity:1;transform:none}}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:20;background:#0b0b0b;color:#fff;padding:13px 20px;border-radius:40px;font-size:15px;max-width:calc(100% - 32px);text-align:center;opacity:0;visibility:hidden;transition:opacity .2s}
 .toast.on{opacity:1;visibility:visible}
+/* free sample */
+.by{display:flex;gap:12px;align-items:center;justify-content:center;max-width:460px;margin:24px auto 0;text-align:left;font-size:15px;color:var(--t)}
+.by img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid var(--g);flex:none}
+.lf{max-width:520px;margin:32px auto 0;background:#fff;border:3px solid var(--k);border-radius:26px;padding:26px 24px;box-shadow:8px 8px 0 var(--g);display:grid;gap:14px}
+.lf[hidden]{display:none}
+.lf label{font-weight:700;font-size:15px;display:grid;gap:6px}
+.lf input,.lf textarea{font:inherit;font-size:16px;font-weight:400;width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--k)}
+.lf input:focus,.lf textarea:focus{outline:3px solid #19c42155;border-color:var(--g)}
+.lf .btn{width:100%;justify-content:center;text-align:center;border:0;cursor:pointer;font:inherit;font-weight:800}
+.lf .btn.ghost{border:2px solid var(--k)}
+.lf .note{margin:0;text-align:center}
+.sticky.off{display:none!important}
+.done h3{font-size:26px;text-align:center}
+.done p{margin:0;text-align:center}
+#sample{scroll-margin-top:12px}
+@media(max-width:820px){
+ header.hero{padding-bottom:34px}
+ .hero h1{margin-top:18px}
+ .hero p.sub{margin-top:12px;font-size:17px}
+ .price{margin:16px 0}
+ .price s{font-size:18px}
+ .hero .cta-row .btn{padding:15px 20px}
+ #work{padding-top:34px}
+}
 </style>
 <!-- Meta Pixel (off when the browser sends Global Privacy Control) -->
 <script>
@@ -170,7 +194,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div class="wrap">
     <nav>
       <a class="logo" href="#">RENATO<b>FILMS</b></a>
-      <a class="btn sm" href="https://ig.me/m/renatofilms__?text=REELS%20-%20Hi%20Renato%21%20I%27m%20interested%20in%20the%20Reels%20editing%20plan." target="_blank" rel="noopener">Message me</a>
+      <a class="btn sm" href="#sample">Free sample</a>
     </nav>
     <h1>Unlimited <span>Reels Editing</span></h1>
     <p class="sub">Every month, for one fixed price. You record. I turn your raw footage into Reels with captions, motion graphics and 3D that people watch to the end.</p>
@@ -179,9 +203,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <strong>$2,500<small> /month</small></strong>
     </div>
     <div class="cta-row">
-      <a class="btn" href="https://ig.me/m/renatofilms__?text=REELS%20-%20Hi%20Renato%21%20I%27m%20interested%20in%20the%20Reels%20editing%20plan." target="_blank" rel="noopener">Message me on Instagram →</a>
+      <a class="btn" href="#sample">Get a free sample edit in 48h →</a>
       <a class="btn ghost" href="#work">See the work</a>
     </div>
+    <p class="by"><img src="media/renato-face.jpg" alt="Renato Gontijo"><span><b>I'm Renato. I edit your videos myself.</b> 100+ wedding projects.</span></p>
     <p class="note">Made for content creators. Clear contract: cancel anytime, no penalty.</p>
   </div>
 </header>
@@ -199,6 +224,27 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <div class="card"><video src="media/work-4.mp4" poster="media/work-4.jpg" muted loop playsinline preload="metadata"></video><span class="tag">Motion cards + icons</span><span class="snd">🔇 Tap for sound</span></div>
     </div>
     <div class="center"><a class="btn ghost" href="https://www.instagram.com/renatofilms__/" target="_blank" rel="noopener">More work on @renatofilms__</a></div>
+  </div>
+</section>
+
+<section class="alt" id="sample">
+  <div class="wrap">
+    <h2>Get a <em>free sample edit.</em></h2>
+    <p class="lead">Send one raw clip, 30 to 60 seconds. I edit it in a style that fits your business and send it back within 48 hours of getting the clip. For business owners who are serious about posting every week.</p>
+    <form class="lf" id="lf">
+      <label>Your name<input name="n" autocomplete="name" maxlength="60" required></label>
+      <label>Your Instagram<input name="i" placeholder="@yourprofile" autocapitalize="none" autocomplete="off" maxlength="60" required></label>
+      <label>What do you sell?<input name="b" placeholder="Coaching, law firm, clinic..." autocomplete="off" maxlength="120" required></label>
+      <button class="btn" type="submit">Get my free sample →</button>
+      <p class="note">Opens Instagram with your message ready. No payment, no commitment.</p>
+    </form>
+    <div class="lf done" id="lfok" hidden tabindex="-1">
+      <h3>Last step: send this message</h3>
+      <p>If Instagram did not open with the text, paste it in a DM to <b>@renatofilms__</b>.</p>
+      <textarea id="lfmsg" readonly rows="4" aria-label="Your message"></textarea>
+      <button class="btn" type="button" id="lfcopy">Copy message</button>
+      <a class="btn ghost" id="lfopen" href="https://www.instagram.com/renatofilms__/" target="_blank" rel="noopener">Open @renatofilms__</a>
+    </div>
   </div>
 </section>
 
@@ -295,22 +341,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   </div>
 </section>
 
-<section class="alt" id="sample">
-  <div class="wrap sample">
-    <div>
-      <h2>Ready to move forward? <em>Start with a free sample.</em></h2>
-      <p class="lead">The free sample is for business owners who are serious about posting every week and want to see the quality before they start, not for curiosity. Send me one raw clip, 30 to 60 seconds, and tell me a little about your business. I edit it in the style that fits your content and send it back. It is yours to post.</p>
-      <div class="center" style="margin-top:24px"><a class="btn" href="https://ig.me/m/renatofilms__?text=REELS%20-%20Hi%20Renato%21%20I%27m%20interested%20in%20the%20Reels%20editing%20plan." target="_blank" rel="noopener">Send my clip →</a></div>
-    </div>
-    <div class="stage" aria-hidden="true"><div class="ring">
-      <img src="media/work-1.jpg" alt=""><img src="media/work-2.jpg" alt=""><img src="media/work-3.jpg" alt=""><img src="media/work-4.jpg" alt="">
-    </div></div>
-  </div>
-</section>
-
 <section id="about">
   <div class="wrap about">
-    <img src="media/renato.jpg?v=2" alt="Renato Gontijo with his wife">
+    <img src="media/renato.jpg?v=2" alt="Renato Gontijo with his wife" loading="lazy">
     <div>
       <h2>Who edits <em>your videos</em></h2>
       <p>I am Renato Gontijo, a filmmaker and video editor from Brazil. I am married, and you will usually find me behind a camera or a timeline. I edit short-form video for clients, and I am growing Renato Films into a full editing agency.</p>
@@ -324,7 +357,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div class="wrap">
     <h2>Stop editing. <em>Start posting.</em></h2>
     <p class="lead">Send me one raw video and see what comes back.</p>
-    <div class="center"><a class="btn" href="https://ig.me/m/renatofilms__?text=REELS%20-%20Hi%20Renato%21%20I%27m%20interested%20in%20the%20Reels%20editing%20plan." target="_blank" rel="noopener">Message me on Instagram →</a></div>
+    <div class="center"><a class="btn" href="#sample">Get my free sample →</a></div>
   </div>
 </section>
 
@@ -334,7 +367,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <p style="font-size:13px;max-width:620px;margin:8px auto 0">Privacy: this site uses the Meta Pixel to measure visits and clicks on our ads. To opt out, turn on Global Privacy Control in your browser or change your <a href="https://www.facebook.com/adpreferences" target="_blank" rel="noopener">Meta ad preferences</a>.</p>
 </footer>
 
-<div class="sticky"><a class="btn" href="https://ig.me/m/renatofilms__?text=REELS%20-%20Hi%20Renato%21%20I%27m%20interested%20in%20the%20Reels%20editing%20plan." target="_blank" rel="noopener">$2,500/month · Message me →</a></div>
+<div class="sticky"><a class="btn" href="#sample">Get a free sample edit →</a></div>
 
 <div class="toast" id="toast" role="status">Message copied. Just paste it in the chat.</div>
 
@@ -368,6 +401,18 @@ document.querySelectorAll('a[href*="ig.me/m/"]').forEach(a=>a.addEventListener('
   const m=new URL(a.href).searchParams.get('text'),t=document.getElementById('toast');
   try{navigator.clipboard.writeText(m).then(()=>{t.classList.add('on');setTimeout(()=>t.classList.remove('on'),6000)}).catch(()=>{})}catch(e){}
 }));
+// free sample form: nothing is stored here, it only writes the message
+(()=>{const f=document.getElementById('lf'),ok=document.getElementById('lfok'),ta=document.getElementById('lfmsg');
+  const copy=()=>{try{navigator.clipboard.writeText(ta.value).then(()=>{const t=document.getElementById('toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),6000)}).catch(()=>ta.select())}catch(e){ta.select()}};
+  f.addEventListener('submit',e=>{e.preventDefault();const v=k=>f.elements[k].value.trim();
+    ta.value="REELS - Hi Renato! I'm "+v('n')+" ("+v('i')+"). I sell: "+v('b')+". I'd like a free sample edit.";
+    if(window.fbq)fbq('track','Lead');
+    copy();f.hidden=true;ok.hidden=false;
+    window.open('https://ig.me/m/renatofilms__?text='+encodeURIComponent(ta.value),'_blank','noopener');
+    ok.focus()});
+  document.getElementById('lfcopy').addEventListener('click',copy);
+  new IntersectionObserver(es=>document.querySelector('.sticky').classList.toggle('off',es[0].isIntersecting)).observe(document.getElementById('sample'));
+})();
 </script>
 </body>
 </html>
