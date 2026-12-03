@@ -163,6 +163,8 @@ footer a{color:#fff;font-weight:700;text-decoration:none;margin:0 10px}
 .lf input:focus,.lf textarea:focus{outline:3px solid #19c42155;border-color:var(--g)}
 .lf .btn{width:100%;justify-content:center;text-align:center;border:0;cursor:pointer;font:inherit;font-weight:800}
 .lf .btn.ghost{border:2px solid var(--k)}
+.calrow{max-width:560px;margin:18px auto 0;text-align:center}.calrow .btn{width:100%;justify-content:center;text-align:center}
+.price .btn.ghost.cal,.card .btn.ghost.cal{margin-top:12px}
 .lf .note{margin:0;text-align:center}
 .sticky.off{display:none!important}
 .done h3{font-size:26px;text-align:center}
@@ -205,8 +207,12 @@ if(!navigator.globalPrivacyControl){
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','4655207581422713');fbq('track','PageView');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="ig.me/m/"]');if(a)fbq('track','Contact')},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.cal');if(!a||!window.Calendly)return;e.preventDefault();fbq('trackCustom','BookCallClick');Calendly.initPopupWidget({url:a.href+'?hide_gdpr_banner=1'})},true);
+window.addEventListener('message',function(e){if(e.origin==='https://calendly.com'&&e.data&&e.data.event==='calendly.event_scheduled')fbq('track','Schedule')});
 }
 </script>
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 </head>
 <body>
 
@@ -261,6 +267,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <button class="btn" type="submit">Get my free sample →</button>
       <p class="note">No payment, no commitment. Your answers go to Renato Films, through Formspree, only to reply about your sample.</p>
     </form>
+    <div class="calrow"><a class="btn ghost cal" href="https://calendly.com/renatogontijo30/free-call" target="_blank" rel="noopener">Prefer to talk first? Book a free 15-min call →</a><p class="note">Video call on Google Meet with our team, weekdays 5 to 8 pm New York time.</p></div>
     <div class="lf done" id="lfok" hidden tabindex="-1">
       <h3>Last step: send this message</h3>
       <p id="lfst" role="status"></p>
@@ -365,6 +372,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       </ul>
       <a class="btn" href="https://ig.me/m/renatofilms__?text=REELS%20-%20Hi%20Renato%21%20I%27m%20interested%20in%20the%20Reels%20editing%20plan." target="_blank" rel="noopener">Message me on Instagram →</a>
       <p class="note">Send "REELS" and I will reply with the next steps.</p>
+      <a class="btn ghost cal" href="https://calendly.com/renatogontijo30/free-call" target="_blank" rel="noopener">Book a free 15-min call →</a>
     </div>
     <div class="fit">
       <div><h3>This is for you if</h3><ul>
@@ -386,7 +394,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <details><summary>How does "unlimited" work?</summary><p>You can send as many videos as you want. I work through them one after another, so there is always an edit in progress for you.</p></details>
     <details><summary>What do I need to send?</summary><p>Your raw recording. A phone video is fine. If you have brand colors, fonts or a reference you like, send those too.</p></details>
     <details><summary>Can I see more examples first?</summary><p>Yes. The full portfolio is on Instagram at <a href="https://www.instagram.com/renatofilms__/" target="_blank" rel="noopener">@renatofilms__</a>.</p></details>
-    <details><summary>How do we start?</summary><p>Message me on Instagram at <a href="https://ig.me/m/renatofilms__?text=REELS%20-%20Hi%20Renato%21%20I%27m%20interested%20in%20the%20Reels%20editing%20plan." target="_blank" rel="noopener">@renatofilms__</a>. We talk about your content, and you send the first video.</p></details>
+    <details><summary>How do we start?</summary><p>Message me on Instagram at <a href="https://ig.me/m/renatofilms__?text=REELS%20-%20Hi%20Renato%21%20I%27m%20interested%20in%20the%20Reels%20editing%20plan." target="_blank" rel="noopener">@renatofilms__</a>. Or <a class="cal" href="https://calendly.com/renatogontijo30/free-call" target="_blank" rel="noopener">book a free 15-min call</a> with our team. We talk about your content, and you send the first video.</p></details>
   </div>
 </section>
 
@@ -396,7 +404,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <div>
       <h2>Who edits <em>your videos</em></h2>
       <p>I am Renato Gontijo, a filmmaker and video editor from Brazil. I am married, and you will usually find me behind a camera or a timeline. I edit short-form video for clients, and I am growing Renato Films into a full editing agency.</p>
-      <p>You talk to me directly. Your Reels get the same eye for story and pacing that I bring to my films.</p>
+      <p>You talk to me and my team directly. Your Reels get the same eye for story and pacing that I bring to my films.</p>
       <div class="chips"><span>Editor</span><span>Filmmaker</span><span>Short-form for clients</span><span>Building an agency</span></div>
     </div>
   </div>
